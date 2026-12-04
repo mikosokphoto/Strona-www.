@@ -9,10 +9,10 @@
   <link rel="alternate" hreflang="pl" href="https://mikosokphoto.pl/bls-aed.html">
   <link rel="alternate" hreflang="en" href="https://mikosokphoto.pl/en/bls-aed.html">
   <link rel="alternate" hreflang="x-default" href="https://mikosokphoto.pl/bls-aed.html">
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="icon" href="img/bls-aed/favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="bls">
   <header>
     <div class="wrap bar">
       <a class="brand" href="index.html"><img src="logo.svg" alt="">MikoSokPhoto</a>
@@ -21,7 +21,6 @@
         <a href="pediatria-leki.html">Pediatria LEKI</a>
         <a href="bls-aed.html" aria-current="page">BLS AED</a>
         <a href="kontakt.html">Kontakt</a>
-        <a href="polityka-prywatnosci.html">Polityka prywatności</a>
       </nav>
       <div class="langs" role="navigation" aria-label="Język">
         <a href="bls-aed.html" hreflang="pl" lang="pl" title="Polski" aria-current="true">PL</a>
@@ -32,8 +31,14 @@
 
   <main>
     <div class="wrap">
-      <h1>BLS AED</h1>
-      <p class="lead">Aplikacja na Androida dla osób udzielających pierwszej pomocy: RKO z metronomem, najbliższe AED w całej Europie, ekran 112 z Twoją lokalizacją i poradnik pierwszej pomocy.</p>
+      <section class="app-hero">
+        <img class="app-icon" src="img/bls-aed/ikona.png" alt="Ikona aplikacji BLS AED" width="128" height="128">
+        <div>
+          <h1>BLS AED</h1>
+          <p class="tagline">Podstawowe zabiegi resuscytacyjne i AED</p>
+          <p class="lead">Aplikacja na Androida dla osób udzielających pierwszej pomocy: RKO z metronomem, najbliższe AED w całej Europie, ekran 112 z Twoją lokalizacją i poradnik pierwszej pomocy.</p>
+        </div>
+      </section>
       <nav class="tabs" aria-label="Sekcje aplikacji">
         <a href="bls-aed.html" aria-current="page">Opis aplikacji</a>
         <a href="bls-aed-prywatnosc.html">Polityka prywatności</a>
@@ -41,6 +46,21 @@
 
       <div class="notice">
         <strong>W nagłym wypadku zawsze dzwoń pod 112.</strong> Aplikacja jest pomocą i materiałem szkoleniowym. Nie jest wyrobem medycznym i nie zastępuje szkolenia z pierwszej pomocy ani poleceń dyspozytora. Dane o AED pochodzą z OpenStreetMap i mogą być niepełne lub nieaktualne.
+      </div>
+
+      <div class="get-app card">
+        <a href="https://play.google.com/store/apps/details?id=pl.blsaed.app"><img src="img/bls-aed/qr-google-play.svg" alt="Kod QR do aplikacji BLS AED w Google Play" width="160" height="160"></a>
+        <div>
+          <h2 style="margin-top:0">Wkrótce w Google Play</h2>
+          <p>Zeskanuj telefonem, aby otworzyć aplikację w Google Play. Link zadziała po publikacji.</p>
+          <p><code>pl.blsaed.app</code></p>
+        </div>
+      </div>
+
+      <h2>Zrzuty ekranu</h2>
+      <div class="shots">
+        <figure><img src="img/bls-aed/zrzut-mapa.jpg" alt="Znajdź AED: mapa najbliższych defibrylatorów" loading="lazy"><figcaption>Znajdź AED: mapa najbliższych defibrylatorów</figcaption></figure>
+        <figure><img src="img/bls-aed/zrzut-aed.jpg" alt="Informacje o AED: miejsce, godziny, nawigacja i kod QR" loading="lazy"><figcaption>Informacje o AED: miejsce, godziny, nawigacja i kod QR</figcaption></figure>
       </div>
 
       <div class="card">
@@ -71,7 +91,7 @@
   <footer>
     <div class="wrap">
       © 2026 Mikołaj Sokołowski MikoSokPhoto · NIP 8641840005 ·
-      <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+      <a href="polityka-prywatnosci.html">Prywatność strony</a>
     </div>
   </footer>
 </body>

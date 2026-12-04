@@ -4,7 +4,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *
 import content_nowe  # noqa: F401  (pt, it, tr)
-from content_bls import B, BLS_LANGS, TAB_ABOUT, TAB_PRIV, TABS_ARIA, GENERAL_NOTE, GENERAL_LINK_TEXT
+from content_bls import B, BLS_LANGS, TAB_ABOUT, TAB_PRIV, TABS_ARIA, GENERAL_NOTE, GENERAL_LINK_TEXT, SITE_PRIV, PLAY_URL
 HL = {"pt": "pt-BR"}
 
 # Nazwa aplikacji tak, jak tłumaczy ją sama aplikacja (klucz „Pediatria LEKI” w Ui/wwwroot/<język>.json)
@@ -30,10 +30,10 @@ for _l in LANGS:
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/mikosokphoto.pl"
 SITE = "https://mikosokphoto.pl/"
-# Menu: Start, dwie zakładki aplikacji (Pediatria LEKI, BLS AED), Kontakt, ogólna polityka prywatności.
-NAV_FILES = ["index.html", "pediatria-leki.html", "bls-aed.html", "kontakt.html", "polityka-prywatnosci.html"]
+# Menu: Start, dwie zakładki aplikacji (Pediatria LEKI, BLS AED), Kontakt.
+# Ogólna polityka prywatności strony jest tylko w stopce, żeby nie myliła się z politykami aplikacji.
 ACTIVE = {"index.html": 0, "pediatria-leki.html": 1, "pediatria-leki-prywatnosc.html": 1,
-          "bls-aed.html": 2, "bls-aed-prywatnosc.html": 2, "kontakt.html": 3, "polityka-prywatnosci.html": 4}
+          "bls-aed.html": 2, "bls-aed-prywatnosc.html": 2, "kontakt.html": 3, "polityka-prywatnosci.html": -1}
 
 
 def nav_items(lang):
@@ -41,7 +41,7 @@ def nav_items(lang):
     t = T[lang]
     bls = "bls-aed.html" if lang in BLS_LANGS else "../en/bls-aed.html"
     return [("index.html", t["nav"][0]), ("pediatria-leki.html", t["nav"][1]), (bls, "BLS AED"),
-            ("kontakt.html", t["nav"][2]), ("polityka-prywatnosci.html", t["nav"][3])]
+            ("kontakt.html", t["nav"][2])]
 
 
 def tabs(lang, about, priv, current):
@@ -57,7 +57,7 @@ def folder(lang):
     return "" if lang == "pl" else lang + "/"
 
 
-def page(lang, fname, title, desc, body, langs_avail=LANGS):
+def page(lang, fname, title, desc, body, langs_avail=LANGS, theme=""):
     t = T[lang]
     up = "" if lang == "pl" else "../"
     alts = "\n".join(
@@ -78,10 +78,10 @@ def page(lang, fname, title, desc, body, langs_avail=LANGS):
   <meta name="description" content="{desc}">
   <link rel="canonical" href="{SITE}{folder(lang)}{"" if fname == "index.html" else fname}">
 {alts}
-  <link rel="icon" href="{up}logo.svg" type="image/svg+xml">
+  <link rel="icon" href="{up + "img/bls-aed/favicon.png" if theme else up + "logo.svg"}" type="{"image/png" if theme else "image/svg+xml"}">
   <link rel="stylesheet" href="{up}style.css">
 </head>
-<body>
+<body{f' class="{theme}"' if theme else ""}>
   <header>
     <div class="wrap bar">
       <a class="brand" href="index.html"><img src="{up}logo.svg" alt="">MikoSokPhoto</a>
@@ -103,7 +103,7 @@ def page(lang, fname, title, desc, body, langs_avail=LANGS):
   <footer>
     <div class="wrap">
       © 2026 {COMPANY} · NIP {NIP} ·
-      <a href="polityka-prywatnosci.html">{t["nav"][3]}</a>
+      <a href="polityka-prywatnosci.html">{SITE_PRIV[lang]}</a>
     </div>
   </footer>
 </body>
@@ -197,24 +197,47 @@ def build(lang):
 
     if lang in BLS_LANGS:
         b = B[lang]
-        files["bls-aed.html"] = page(lang, "bls-aed.html", b["title"], b["desc"], f"""      <h1>BLS AED</h1>
-      <p class="lead">{b["lead"]}</p>
+        shots = "\n".join(
+            f'        <figure><img src="{up}img/bls-aed/{f}" alt="{c}" loading="lazy"><figcaption>{c}</figcaption></figure>'
+            for f, c in b["shots"])
+        files["bls-aed.html"] = page(lang, "bls-aed.html", b["title"], b["desc"], f"""      <section class="app-hero">
+        <img class="app-icon" src="{up}img/bls-aed/ikona.png" alt="{b["icon_alt"]}" width="128" height="128">
+        <div>
+          <h1>BLS AED</h1>
+          <p class="tagline">{b["tagline"]}</p>
+          <p class="lead">{b["lead"]}</p>
+        </div>
+      </section>
 {tabs(lang, "bls-aed.html", "bls-aed-prywatnosc.html", 0)}
 
       <div class="notice">
         {b["notice"]}
       </div>
 
+      <div class="get-app card">
+        <a href="{PLAY_URL}"><img src="{up}img/bls-aed/qr-google-play.svg" alt="{b["qr_alt"]}" width="160" height="160"></a>
+        <div>
+          <h2 style="margin-top:0">{b["play_soon"]}</h2>
+          <p>{b["qr_caption"]}</p>
+          <p><code>pl.blsaed.app</code></p>
+        </div>
+      </div>
+
+      <h2>{b["shots_h"]}</h2>
+      <div class="shots">
+{shots}
+      </div>
+
       <div class="card">
 {app_sections(b["sections"])}
-      </div>""", BLS_LANGS)
+      </div>""", BLS_LANGS, "bls")
         files["bls-aed-prywatnosc.html"] = page(lang, "bls-aed-prywatnosc.html", b["p_title"], b["p_desc"], f"""      <h1>{b["p_h1"]}</h1>
 {tabs(lang, "bls-aed.html", "bls-aed-prywatnosc.html", 1)}
       <p>{b["p_version"]} <code>pl.blsaed.app</code></p>
       <div class="card">
 {sections(b["p"])}
         <p>{b["publisher"]}: <strong>{COMPANY}</strong>, {STREET}, {CITY}, NIP {NIP} · {b["contact"]}: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-      </div>""", BLS_LANGS)
+      </div>""", BLS_LANGS, "bls")
 
     d = os.path.join(OUT, folder(lang))
     os.makedirs(d, exist_ok=True)

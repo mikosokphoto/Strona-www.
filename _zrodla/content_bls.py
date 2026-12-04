@@ -3,6 +3,12 @@
 from content import COMPANY, NIP, STREET, CITY, M
 
 BLS_LANGS = ["pl", "en"]
+PLAY_URL = "https://play.google.com/store/apps/details?id=pl.blsaed.app"
+
+# Link do ogólnej polityki prywatności strony (tylko w stopce)
+SITE_PRIV = {"pl": "Prywatność strony", "en": "Website privacy", "de": "Datenschutz (Website)",
+             "es": "Privacidad del sitio", "fr": "Confidentialité du site", "uk": "Конфіденційність сайту",
+             "pt": "Privacidade do site", "it": "Privacy del sito", "tr": "Site gizliliği"}
 
 # Zakładki wewnątrz części każdej aplikacji
 TAB_ABOUT = {"pl": "Opis aplikacji", "en": "About the app", "de": "Über die App", "es": "Sobre la aplicación",
@@ -39,6 +45,14 @@ B = {}
 
 # ---------------------------------------------------------------- POLSKI
 B["pl"] = dict(
+    tagline="Podstawowe zabiegi resuscytacyjne i AED",
+    play_soon="Wkrótce w Google Play",
+    qr_caption="Zeskanuj telefonem, aby otworzyć aplikację w Google Play. Link zadziała po publikacji.",
+    qr_alt="Kod QR do aplikacji BLS AED w Google Play",
+    icon_alt="Ikona aplikacji BLS AED",
+    shots_h="Zrzuty ekranu",
+    shots=[("zrzut-mapa.jpg", "Znajdź AED: mapa najbliższych defibrylatorów"),
+           ("zrzut-aed.jpg", "Informacje o AED: miejsce, godziny, nawigacja i kod QR")],
     title="BLS AED – MikoSokPhoto",
     desc="BLS AED – aplikacja na Androida: prowadzenie RKO z metronomem, mapa AED w całej Europie, ekran 112 z lokalizacją i poradnik pierwszej pomocy.",
     lead="Aplikacja na Androida dla osób udzielających pierwszej pomocy: RKO z metronomem, najbliższe AED w całej Europie, ekran 112 z Twoją lokalizacją i poradnik pierwszej pomocy.",
@@ -83,6 +97,14 @@ B["pl"] = dict(
 
 # ---------------------------------------------------------------- ENGLISH
 B["en"] = dict(
+    tagline="Basic life support and AED",
+    play_soon="Coming soon to Google Play",
+    qr_caption="Scan with your phone to open the app in Google Play. The link will work once the app is published.",
+    qr_alt="QR code for the BLS AED app in Google Play",
+    icon_alt="BLS AED app icon",
+    shots_h="Screenshots",
+    shots=[("zrzut-mapa.jpg", "Find AED: map of the nearest defibrillators"),
+           ("zrzut-aed.jpg", "AED details: location, hours, navigation and QR code")],
     title="BLS AED – MikoSokPhoto",
     desc="BLS AED – Android app: guided CPR with a metronome, AED map for all of Europe, 112 screen with your location and a first aid guide.",
     lead="An Android app for people giving first aid: guided CPR with a metronome, the nearest AEDs across Europe, a 112 screen with your location and a first aid guide.",
