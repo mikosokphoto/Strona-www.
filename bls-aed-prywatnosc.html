@@ -43,7 +43,7 @@
         <p>Administratorem danych jest Mikołaj Sokołowski, prowadzący działalność gospodarczą pod firmą Mikołaj Sokołowski MikoSokPhoto, ul. Meissnera 6/76, 31-457 Kraków, NIP 8641840005. Kontakt w sprawach prywatności: <a href="mailto:mikosokphoto@gmail.com">mikosokphoto@gmail.com</a>.</p>
 
         <h2>2. W skrócie</h2>
-        <p>BLS AED nie wymaga konta, nie zawiera reklam, analityki ani narzędzi śledzących. Wydawca nie otrzymuje od aplikacji żadnych danych: ani Twojej lokalizacji, ani danych o zdrowiu, ani informacji o tym, jak korzystasz z aplikacji. Większość funkcji działa bez internetu. Z internetu aplikacja korzysta tylko w sytuacjach opisanych w punktach 4–6, łącząc się bezpośrednio z serwerami OpenStreetMap i Google.</p>
+        <p>BLS AED nie wymaga konta, nie zawiera reklam, analityki ani narzędzi śledzących. Wydawca nie otrzymuje od aplikacji żadnych danych: ani Twojej lokalizacji, ani danych o zdrowiu, ani informacji o tym, jak korzystasz z aplikacji. Większość funkcji działa bez internetu. Z internetu aplikacja korzysta tylko w sytuacjach opisanych w punktach 4–7, łącząc się bezpośrednio z serwerami OpenStreetMap i Google.</p>
 
         <h2>3. Lokalizacja</h2>
         <p>Aplikacja prosi o dostęp do lokalizacji (dokładnej lub przybliżonej). Używa jej tylko wtedy, gdy jest otwarta, na ekranach „Znajdź AED” i „Wezwij pomoc (112)”: żeby pokazać Twoje położenie na mapie, policzyć odległość do najbliższych AED i wyświetlić współrzędne do podania dyspozytorowi. Aplikacja nie śledzi lokalizacji w tle i nie zapisuje jej historii. Możesz odmówić dostępu lub cofnąć go w ustawieniach Androida; wtedy funkcje oparte na lokalizacji nie zadziałają, a pozostałe tak.</p>
@@ -52,30 +52,33 @@
         <p>Gdy otwierasz „Znajdź AED” i telefon zna Twoje aktualne położenie, a także po naciśnięciu „Odśwież bazę”, aplikacja pobiera AED w promieniu 10 km. Wysyła wtedy do publicznego serwera Overpass API zapytanie zawierające współrzędne Twojego położenia (środek okręgu 10 km). Serwer, jak przy każdym połączeniu z internetem, widzi też adres IP urządzenia. Używane serwery: overpass-api.de (prowadzony przez stowarzyszenie FOSSGIS e.V., Niemcy) oraz zapasowo overpass.private.coffee. Zapytanie nie zawiera Twojego imienia, numeru telefonu ani identyfikatora urządzenia. Pobrane AED są zapisywane tylko w telefonie. Dane o AED pochodzą z OpenStreetMap (© współtwórcy OpenStreetMap, licencja ODbL); zasady prywatności projektu: <a href="https://osmfoundation.org/wiki/Privacy_Policy">polityka prywatności OpenStreetMap Foundation</a>.</p>
 
         <h2>5. Mapa i przybliżony adres (Google)</h2>
-        <p>Mapa na ekranie „Znajdź AED” jest wyświetlana przez usługę Google Maps (Maps SDK for Android) i usługi Google Play. Przy wczytywaniu mapy Google otrzymuje dane techniczne, np. adres IP, informacje o urządzeniu i oglądany obszar mapy. Na ekranie „Wezwij pomoc (112)” aplikacja zamienia Twoje współrzędne na przybliżony adres za pomocą systemowej usługi adresów Androida, którą na większości telefonów świadczy Google; współrzędne są wtedy wysyłane do tej usługi. Dane te przetwarza Google (Google Ireland Limited, a poza Europą Google LLC) zgodnie z <a href="https://policies.google.com/privacy">polityką prywatności Google</a>. Google może przekazywać dane do USA na podstawie unijnych mechanizmów ochrony danych (m.in. EU-U.S. Data Privacy Framework).</p>
+        <p>Mapa na ekranie „Znajdź AED” jest wyświetlana przez usługę Google Maps (Maps SDK for Android) i usługi Google Play. Przy wczytywaniu mapy Google otrzymuje dane techniczne, np. adres IP, informacje o urządzeniu i oglądany obszar mapy. Na ekranie „Wezwij pomoc (112)” aplikacja zamienia Twoje współrzędne na przybliżony adres za pomocą systemowej usługi adresów Androida, którą na większości telefonów świadczy Google; współrzędne są wtedy wysyłane do tej usługi. Dane te przetwarza Google (Google Ireland Limited, a poza Europą Google LLC) <a href="https://policies.google.com/privacy">zgodnie z polityką prywatności Google</a>. Google może przekazywać dane do USA na podstawie unijnych mechanizmów ochrony danych (m.in. EU-U.S. Data Privacy Framework).</p>
 
         <h2>6. Nawigacja, linki i telefon 112</h2>
         <p>„Nawiguj” otwiera aplikację Google Maps z trasą do wybranego AED. Linki do źródeł (np. ERC, OpenStreetMap) otwierają się w przeglądarce. Od tej chwili obowiązują zasady prywatności tamtej aplikacji lub strony. Przycisk 112 otwiera systemową aplikację telefonu z wpisanym numerem; połączenie wykonujesz Ty, a aplikacja go nie nagrywa.</p>
 
-        <h2>7. Udostępnianie położenia</h2>
+        <h2>7. Subskrypcja (Google Play)</h2>
+        <p>Ekrany „Zadzwoń po pomoc (112)” i „Znajdź AED” są zawsze bezpłatne. BLS i poradnik pierwszej pomocy wymagają subskrypcji kupionej w Google Play. Płatność, dane karty i odnawianie obsługuje Google (Google Ireland Limited) <a href="https://policies.google.com/privacy">zgodnie z polityką prywatności Google</a>. Aplikacja pyta usługę Google Play w telefonie, czy subskrypcja jest aktywna, i zapisuje tę informację w telefonie, żeby BLS działał także bez internetu. Wydawca nie otrzymuje danych karty; od Google dostaje tylko informacje potrzebne do rozliczeń (np. numer zamówienia, kraj, kwotę). Subskrypcję anulujesz w Google Play → Płatności i subskrypcje.</p>
+
+        <h2>8. Udostępnianie położenia</h2>
         <p>Aplikacja niczego nie udostępnia sama. Przycisk kopiowania na ekranie 112 kopiuje Twoje współrzędne i przybliżony adres do schowka, tylko gdy go naciśniesz; co dalej z nimi zrobisz, decydujesz Ty. Kod QR przy AED zawiera link Google Maps z położeniem tego AED (nie Twoim), żeby inna osoba mogła go zeskanować.</p>
 
-        <h2>8. Co zostaje w telefonie</h2>
-        <p>W pamięci aplikacji zapisywane są tylko: ustawienia (język, motyw, rozmiar tekstu, informacja, czy pytano już o powiadomienia), baza AED oraz stan trwającego przypadku RKO. Jeśli aplikacja nie uruchomi się z powodu błędu, zapisuje w telefonie raport techniczny (wersja aplikacji i Androida, model telefonu, opis błędu) i pokazuje go na ekranie; nie jest on nigdzie wysyłany automatycznie, możesz go sam skopiować. Stan przypadku RKO (etap, czas, tempo i proporcja uciśnięć) jest zapisywany tylko po to, żeby można go było kontynuować, gdy Android zamknie aplikację w trakcie pomocy; nie zawiera danych poszkodowanego ani lokalizacji, nie jest nigdzie wysyłany i jest usuwany po zakończeniu lub zresetowaniu przypadku (a starszy niż 2 godziny nie jest już proponowany). Dane aplikacji nie trafiają do kopii zapasowej Androida. Odinstalowanie aplikacji lub wyczyszczenie jej danych usuwa je trwale.</p>
+        <h2>9. Co zostaje w telefonie</h2>
+        <p>W pamięci aplikacji zapisywane są tylko: ustawienia (język, motyw, rozmiar tekstu, informacja, czy pytano już o powiadomienia), baza AED, informacja o aktywnej subskrypcji oraz stan trwającego przypadku RKO. Jeśli aplikacja nie uruchomi się z powodu błędu, zapisuje w telefonie raport techniczny (wersja aplikacji i Androida, model telefonu, opis błędu) i pokazuje go na ekranie; nie jest on nigdzie wysyłany automatycznie, możesz go sam skopiować. Stan przypadku RKO (etap, czas, tempo i proporcja uciśnięć) jest zapisywany tylko po to, żeby można go było kontynuować, gdy Android zamknie aplikację w trakcie pomocy; nie zawiera danych poszkodowanego ani lokalizacji, nie jest nigdzie wysyłany i jest usuwany po zakończeniu lub zresetowaniu przypadku (a starszy niż 2 godziny nie jest już proponowany). Dane aplikacji nie trafiają do kopii zapasowej Androida. Odinstalowanie aplikacji lub wyczyszczenie jej danych usuwa je trwale.</p>
 
-        <h2>9. Uprawnienia</h2>
+        <h2>10. Uprawnienia</h2>
         <p>Lokalizacja – opisana w punkcie 3. Internet – odświeżanie bazy AED i mapa. Powiadomienia i usługa na pierwszym planie – żeby metronom RKO działał także przy wygaszonym ekranie lub po przejściu do innej aplikacji (widać wtedy powiadomienie). Blokada uśpienia – żeby ekran nie gasł podczas RKO.</p>
 
-        <h2>10. Podstawa prawna</h2>
-        <p>Połączenia opisane w punktach 4 i 5 są potrzebne, żeby aplikacja działała tak, jak tego oczekujesz: pokazywała aktualne AED w Twojej okolicy, mapę i przybliżony adres. Podstawą jest prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO) w zapewnieniu tych funkcji oraz zgoda na dostęp do lokalizacji, którą udzielasz i cofasz w ustawieniach Androida.</p>
+        <h2>11. Podstawa prawna</h2>
+        <p>Sprawdzanie i obsługa subskrypcji (punkt 7) są potrzebne do wykonania umowy (art. 6 ust. 1 lit. b RODO). Połączenia opisane w punktach 4 i 5 są potrzebne, żeby aplikacja działała tak, jak tego oczekujesz: pokazywała aktualne AED w Twojej okolicy, mapę i przybliżony adres. Podstawą jest prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO) w zapewnieniu tych funkcji oraz zgoda na dostęp do lokalizacji, którą udzielasz i cofasz w ustawieniach Androida.</p>
 
-        <h2>11. Dzieci</h2>
+        <h2>12. Dzieci</h2>
         <p>Aplikacja nie jest skierowana do dzieci i nie zbiera świadomie ich danych.</p>
 
-        <h2>12. Twoje prawa</h2>
+        <h2>13. Twoje prawa</h2>
         <p>Masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz sprzeciwu. Ponieważ wydawca nie otrzymuje danych z aplikacji, w sprawie danych przetwarzanych przez serwery OpenStreetMap i Google zwracaj się także bezpośrednio do tych podmiotów. Możesz wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa) lub organu nadzorczego w swoim kraju. Pytania: <a href="mailto:mikosokphoto@gmail.com">mikosokphoto@gmail.com</a>.</p>
 
-        <h2>13. Zmiany</h2>
+        <h2>14. Zmiany</h2>
         <p>Nowa wersja polityki pojawi się pod tym adresem, wraz z datą.</p>
         <p>Wydawca: <strong>Mikołaj Sokołowski MikoSokPhoto</strong>, ul. Meissnera 6/76, 31-457 Kraków, NIP 8641840005 · kontakt: <a href="mailto:mikosokphoto@gmail.com">mikosokphoto@gmail.com</a></p>
       </div>
