@@ -128,3 +128,6 @@ body.bls header { border-bottom: 3px solid #0a7a32; }
   .app-hero, .get-app { flex-direction: column; text-align: center; }
   .app-icon { width: 96px; height: 96px; }
 }
+.video { margin: 0; max-width: 300px; }
+.video video { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); display: block; background: #000; }
+.video figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }

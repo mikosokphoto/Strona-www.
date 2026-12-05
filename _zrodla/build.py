@@ -33,7 +33,7 @@ SITE = "https://mikosokphoto.pl/"
 # Menu: Start, dwie zakładki aplikacji (Pediatria LEKI, BLS AED), Kontakt.
 # Ogólna polityka prywatności strony jest tylko w stopce, żeby nie myliła się z politykami aplikacji.
 ACTIVE = {"index.html": 0, "pediatria-leki.html": 1, "pediatria-leki-prywatnosc.html": 1,
-          "bls-aed.html": 2, "bls-aed-prywatnosc.html": 2, "kontakt.html": 3, "polityka-prywatnosci.html": -1}
+          "bls-aed.html": 2, "bls-aed-prywatnosc.html": 2, "bls-aed-film.html": 2, "kontakt.html": 3, "polityka-prywatnosci.html": -1}
 
 
 def nav_items(lang):
@@ -44,10 +44,10 @@ def nav_items(lang):
             ("kontakt.html", t["nav"][2])]
 
 
-def tabs(lang, about, priv, current):
-    """Zakładki wewnątrz części aplikacji: opis i polityka prywatności."""
+def tabs(lang, about, priv, current, extra=()):
+    """Zakładki wewnątrz części aplikacji: opis, polityka prywatności i ewentualne dodatkowe (plik, etykieta)."""
     out = []
-    for i, (href, label) in enumerate([(about, TAB_ABOUT[lang]), (priv, TAB_PRIV[lang])]):
+    for i, (href, label) in enumerate([(about, TAB_ABOUT[lang]), (priv, TAB_PRIV[lang])] + list(extra)):
         cur = ' aria-current="page"' if i == current else ""
         out.append(f'        <a href="{href}"{cur}>{label}</a>')
     return f'      <nav class="tabs" aria-label="{TABS_ARIA[lang]}">\n' + "\n".join(out) + "\n      </nav>"
@@ -197,6 +197,7 @@ def build(lang):
 
     if lang in BLS_LANGS:
         b = B[lang]
+        film_tab = [("bls-aed-film.html", b["film_tab"])]
         shots = "\n".join(
             f'        <figure><img src="{up}img/bls-aed/{f}" alt="{c}" loading="lazy"><figcaption>{c}</figcaption></figure>'
             for f, c in b["shots"])
@@ -208,7 +209,7 @@ def build(lang):
           <p class="lead">{b["lead"]}</p>
         </div>
       </section>
-{tabs(lang, "bls-aed.html", "bls-aed-prywatnosc.html", 0)}
+{tabs(lang, "bls-aed.html", "bls-aed-prywatnosc.html", 0, film_tab)}
 
       <div class="notice">
         {b["notice"]}
@@ -231,8 +232,17 @@ def build(lang):
       <div class="card">
 {app_sections(b["sections"])}
       </div>""", BLS_LANGS, "bls")
+        files["bls-aed-film.html"] = page(lang, "bls-aed-film.html", b["film_title"], b["film_desc"], f"""      <h1>{b["video_h"]}</h1>
+{tabs(lang, "bls-aed.html", "bls-aed-prywatnosc.html", 2, film_tab)}
+      <p class="lead" style="margin-top:18px">{b["video_caption"]}</p>
+      <figure class="video">
+        <video controls muted playsinline preload="metadata" poster="{up}img/bls-aed/metronom-plakat.jpg" width="1080" height="2400">
+          <source src="{up}img/bls-aed/metronom-bls-aed.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <p><a href="{up}img/bls-aed/metronom-bls-aed.mp4">{b["film_link"]}</a></p>""", BLS_LANGS, "bls")
         files["bls-aed-prywatnosc.html"] = page(lang, "bls-aed-prywatnosc.html", b["p_title"], b["p_desc"], f"""      <h1>{b["p_h1"]}</h1>
-{tabs(lang, "bls-aed.html", "bls-aed-prywatnosc.html", 1)}
+{tabs(lang, "bls-aed.html", "bls-aed-prywatnosc.html", 1, film_tab)}
       <p>{b["p_version"]} <code>pl.blsaed.app</code></p>
       <div class="card">
 {sections(b["p"])}
