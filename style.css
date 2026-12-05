@@ -74,6 +74,19 @@ dd { margin: 0; font-weight: 500; }
   border-left: 4px solid #d98a1f; background: rgba(217, 138, 31, 0.1);
   border-radius: 10px; padding: 14px 18px; margin-top: 20px;
 }
+.tabs {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.tabs a {
+  text-decoration: none; color: var(--muted); font-weight: 600;
+  padding: 8px 14px; border: 1px solid transparent; border-bottom: none;
+  border-radius: 10px 10px 0 0; margin-bottom: -1px;
+}
+.tabs a:hover { color: var(--accent); }
+.tabs a[aria-current="page"] {
+  color: var(--accent); background: var(--card); border-color: var(--line);
+}
 .card ul { padding-left: 20px; }
 .card li { margin-bottom: 8px; }
 code { font-size: 0.95em; }
@@ -91,4 +104,27 @@ footer {
   dl { grid-template-columns: 1fr; gap: 2px; }
   dd { margin-bottom: 10px; }
   .hero h1 { font-size: 1.8rem; }
+}
+
+/* Część BLS AED: kolory ikony aplikacji (zieleń AED i żółta błyskawica) */
+body.bls { --bg: #f1f7f2; --accent: #0a7a32; --line: #d5e6d9; }
+body.bls header { border-bottom: 3px solid #0a7a32; }
+@media (prefers-color-scheme: dark) {
+  body.bls { --bg: #08160d; --card: #0f2416; --accent: #f2e600; --line: #1e3a26; }
+  body.bls header { border-bottom-color: #13a344; }
+}
+.app-hero { display: flex; gap: 22px; align-items: center; }
+.app-hero h1 { margin: 0; }
+.app-icon { width: 112px; height: 112px; border-radius: 24px; flex: none; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.tagline { margin: 2px 0 8px; font-weight: 600; color: var(--accent); }
+.app-hero .lead { margin: 0; }
+.get-app { display: flex; gap: 22px; align-items: center; }
+.get-app img { width: 160px; height: 160px; border-radius: 8px; background: #fff; flex: none; }
+.shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.shots figure { margin: 0; flex: 0 0 auto; width: 240px; scroll-snap-align: start; }
+.shots img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); display: block; }
+.shots figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+@media (max-width: 520px) {
+  .app-hero, .get-app { flex-direction: column; text-align: center; }
+  .app-icon { width: 96px; height: 96px; }
 }
