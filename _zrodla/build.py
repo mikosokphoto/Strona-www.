@@ -228,6 +228,14 @@ def build(lang):
 {shots}
       </div>
 
+      <h2>{b["video_h"]}</h2>
+      <figure class="video">
+        <video controls muted playsinline preload="none" poster="{up}img/bls-aed/metronom-plakat.jpg" width="1080" height="2400">
+          <source src="{up}img/bls-aed/metronom-bls-aed.mp4" type="video/mp4">
+        </video>
+        <figcaption>{b["video_caption"]}</figcaption>
+      </figure>
+
       <div class="card">
 {app_sections(b["sections"])}
       </div>""", BLS_LANGS, "bls")
