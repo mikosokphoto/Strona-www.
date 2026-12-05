@@ -76,7 +76,7 @@ B["pl"] = dict(
     p_title="Polityka prywatności – BLS AED",
     p_desc="Polityka prywatności aplikacji BLS AED (pl.blsaed.app).",
     p_h1="Polityka prywatności — BLS AED",
-    p_version="Wersja z 4 grudnia 2026 · aplikacja na Androida",
+    p_version="Wersja z 5 grudnia 2026 · aplikacja na Androida",
     p=[
         ("1. Kto odpowiada za dane", f"Administratorem danych jest Mikołaj Sokołowski, prowadzący działalność gospodarczą pod firmą {COMPANY}, {STREET}, {CITY}, NIP {NIP}. Kontakt w sprawach prywatności: {M}."),
         ("2. W skrócie", "BLS AED nie wymaga konta, nie zawiera reklam, analityki ani narzędzi śledzących. Wydawca nie otrzymuje od aplikacji żadnych danych: ani Twojej lokalizacji, ani danych o zdrowiu, ani informacji o tym, jak korzystasz z aplikacji. Większość funkcji działa bez internetu. Z internetu aplikacja korzysta tylko w sytuacjach opisanych w punktach 4–6, łącząc się bezpośrednio z serwerami OpenStreetMap i Google."),
@@ -128,7 +128,7 @@ B["en"] = dict(
     p_title="Privacy policy – BLS AED",
     p_desc="Privacy policy of the BLS AED app (pl.blsaed.app).",
     p_h1="Privacy policy — BLS AED",
-    p_version="Version of 4 December 2026 · Android app",
+    p_version="Version of 5 December 2026 · Android app",
     p=[
         ("1. Who is responsible", f"The data controller is Mikołaj Sokołowski, trading as {COMPANY}, {STREET}, {CITY}, Poland, tax ID (NIP) {NIP}. Privacy contact: {M}."),
         ("2. In short", "BLS AED requires no account and contains no ads, analytics or tracking tools. The publisher receives no data from the app: not your location, not health data, and no information about how you use the app. Most features work offline. The app uses the internet only in the situations described in sections 4–6, connecting directly to OpenStreetMap and Google servers."),
